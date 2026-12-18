@@ -66,7 +66,7 @@ Keep the supplied final logo’s exact colors and proportions. No AI recreation,
 
 Muted red is `--agency-red: #803e46`, with `--agency-red-dark: #672f36`. It is a small accent for selected navigation, fine rules, document labels, award details, and chosen interaction states. Recorded contrast against white is **7.79:1**; this does not establish contrast against every possible background. The primary palette must continue to dominate.
 
-Do not add flags, eagles, Capitol stock photography, military clip art, government seals, campaign colors, scattered stars, or ordinary-page patriotic stripes. No SDVOSB/DVBE or federal certification claims/badges are approved. The future government-contracting plugin/page is **deferred and was not built**. Do not add empty navigation or placeholder certification sections.
+Do not add flags, eagles, Capitol stock photography, military clip art, government seals, campaign colors, scattered stars, or ordinary-page patriotic stripes. No SDVOSB/DVBE or federal certification claims/badges are approved. Government Contracting links directly to the agency’s external capabilities statement from the desktop and mobile menus, Home, Services, and the footer. The destination is configured in `src/lib/site.ts`.
 
 All visible production imagery must be people-free: no faces, hands, silhouettes, pedestrians, partial bodies, or human reflections. Avoid fake official stamps, invented policy identifiers, misleading generated buildings, or generic floating insurance symbols.
 
@@ -415,7 +415,7 @@ A forced Tailwind 4 migration or unproven major-version overrides were deliberat
 - A true-vector version of the final logo, if the client has one. Current raster-backed wrappers are intentional, not invented vectors.
 - A direct Google reviews/profile permalink supplied or confidently verified for this agency.
 - Real-device iPhone and assistive-technology testing before public launch.
-- Government-contracting plugin/page only when actually ready and authorized. Use official certification assets only after approval; no current certification claim is supported.
+- Keep procurement details on the linked capabilities site. Use official certification assets on the main site only after approval.
 - Refresh changeable hours, review data, or other business facts only with reliable owner/source confirmation.
 
 ### Future release is a separate authorization

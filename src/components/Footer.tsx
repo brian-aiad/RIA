@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { cities, coverageEntries } from "../data/atlas";
 import { site } from "../lib/site";
+import { GovernmentLink } from "./GovernmentContracting";
 import NeighborhoodSignature from "./NeighborhoodSignature";
 
 export default function Footer() {
@@ -49,6 +50,7 @@ export default function Footer() {
           <h2>Insurance</h2>
           {coverageEntries.slice(0, 4).map((entry) => <Link key={entry.key} to={entry.href}>{entry.title}</Link>)}
           <Link to="/services">All services</Link>
+          <GovernmentLink>Government contracting</GovernmentLink>
         </nav>
         <nav className="footer-directory__areas" aria-label="Footer service areas">
           <h2>Our communities</h2>

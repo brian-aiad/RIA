@@ -18,6 +18,21 @@
 .atlas-nav__quote { min-height: 2.9rem; }
 .atlas-button { min-height: 3.1rem; padding-inline: 1.3rem; }
 .ria-utility .atlas-container { font-size: .75rem; }
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .atlas-nav { grid-template-columns: auto 1fr auto; gap: 1rem; }
+  .atlas-nav__links { gap: 1.1rem; }
+  .atlas-nav__languages { display: none; }
+}
+@media (min-width: 901px) and (max-width: 1023px) {
+  .atlas-nav .atlas-nav__brand img { width: 10rem; }
+  .atlas-nav__links { gap: .8rem; }
+  .atlas-nav__links a { font-size: .84rem; }
+}
+@media (max-width: 900px) {
+  .mobile-nav__main a { min-height: 2.75rem; }
+}
+
 .ria-kicker, .atlas-eyebrow { font-size: .75rem; letter-spacing: .1em; }
 
 /* Gold is reserved for actions and small accents; sections don't need frames. */

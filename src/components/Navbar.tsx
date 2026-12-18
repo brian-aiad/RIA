@@ -3,14 +3,16 @@ import { ArrowUpRight, Mail, MapPin, Menu, MessageSquareText, Phone, ShieldCheck
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { coverageEntries } from "../data/atlas";
 import { site } from "../lib/site";
+import { GovernmentLink } from "./GovernmentContracting";
 
 const navItems = [
   { to: "/services", label: "Insurance" },
+  { external: "government", label: "Government Contracting" },
   { to: "/about", label: "About Us" },
   { to: "/locations", label: "Service Areas" },
   { to: "/faq", label: "FAQs" },
   { to: "/contact", label: "Contact" },
-];
+] as const;
 
 const insurancePaths = new Set([
   ...coverageEntries.map((entry) => entry.href.split("#")[0]),
@@ -45,6 +47,23 @@ export default function Navbar() {
     }
     return pathname === to;
   };
+
+  const navigationLinks = (mobile: boolean) => navItems.map((item) => {
+    if ("external" in item) {
+      return <GovernmentLink key={item.external} onClick={mobile ? () => closeMenu() : undefined}>{item.label}</GovernmentLink>;
+    }
+    const activeClass = mobile ? "active" : "is-active";
+    return (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        onClick={mobile ? () => closeForNavigation(item.to) : undefined}
+        className={isSectionActive(item.to) ? activeClass : ""}
+      >
+        {item.label}
+      </NavLink>
+    );
+  });
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -151,9 +170,7 @@ export default function Navbar() {
           <img src="/logo.svg" alt="Rafla Insurance Agency" width="1185" height="460" />
         </NavLink>
         <nav className="atlas-nav__links" aria-label="Primary navigation">
-          {navItems.map((item) => (
-            <NavLink key={item.to} to={item.to} className={isSectionActive(item.to) ? "is-active" : ""}>{item.label}</NavLink>
-          ))}
+          {navigationLinks(false)}
         </nav>
         <div className="atlas-nav__actions">
           <span className="atlas-nav__languages">EN / ES / AR</span>
@@ -166,7 +183,7 @@ export default function Navbar() {
         <div className="mobile-nav__top"><span>Menu</span><button type="button" onClick={() => closeMenu()} aria-label="Close navigation"><X /></button></div>
         <nav aria-label="Mobile navigation" className="mobile-nav__main">
           <NavLink to="/" end onClick={() => closeForNavigation("/")} className={({ isActive }) => isActive ? "active" : ""}>Home</NavLink>
-          {navItems.map((item) => <NavLink key={item.to} to={item.to} onClick={() => closeForNavigation(item.to)} className={isSectionActive(item.to) ? "active" : ""}>{item.label}</NavLink>)}
+          {navigationLinks(true)}
         </nav>
         <div className="mobile-nav__coverage"><span>Popular insurance services</span>{coverageEntries.slice(0, 4).map((entry) => <NavLink key={entry.key} to={entry.href} onClick={() => closeForNavigation(entry.href)}>{entry.title}</NavLink>)}</div>
         <div className="mobile-nav__office">

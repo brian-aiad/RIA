@@ -92,10 +92,10 @@ Text actions use **Text Ash — 213-879-5955**, with `sms:+12138795955` configur
 `src/lib/site.ts`. The office phone and Mark's separate president/call listing remain
 as provided on the business card.
 
-The government-contracting page is deferred until the plugin is ready. Add SDVOSB/DVBE
-icons only after certification approval. Any later federal page should use subtle
-stars/stripes and muted red; avoid large flags, eagles, Capitol stock photos, military
-clip art, and campaign styling.
+Government Contracting opens the agency’s external capabilities statement in a new tab.
+Update `site.governmentContractingUrl` in `src/lib/site.ts` for all placements and
+verify the destination in `scripts/qa-interactions.mjs`. The main site makes no
+certification claims and uses no third-party embed.
 
 ## Design review history and local review
 

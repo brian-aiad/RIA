@@ -20,6 +20,7 @@ import CoverageLinework from "../components/CoverageLinework";
 import LocalBusinessSchema from "../components/seo/LocalBusinessSchema";
 import FAQSchema from "../components/seo/FAQSchema";
 import { usePageMeta } from "../lib/seo";
+import { GovernmentContracting } from "../components/GovernmentContracting";
 import { site } from "../lib/site";
 import { images } from "../lib/images";
 
@@ -103,6 +104,7 @@ export default function Home() {
               <div><span>For businesses</span><h3>Protection for the work, vehicles, people, and contracts.</h3><p>Commercial auto · General liability · Workers’ comp · Property · Bonds</p><b>View business services <ArrowRight size={16} /></b></div>
             </Link>
           </div>
+          <GovernmentContracting />
         </div>
       </section>
 

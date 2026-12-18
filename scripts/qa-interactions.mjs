@@ -1,6 +1,7 @@
 import { chromium, webkit } from "playwright";
 
 const base = process.env.QA_BASE_URL ?? "http://127.0.0.1:4174";
+const governmentUrl = "https://raflainsurance.federalgovernment.info/";
 const failures = [];
 let checks = 0;
 
@@ -42,6 +43,18 @@ await mobile.keyboard.press("Escape");
 check(await mobile.locator("#mobile-nav").getAttribute("aria-hidden") === "true", "Mobile menu did not close");
 check(await focusReached(mobile, ".atlas-nav__menu"), "Escape did not restore focus to the mobile-menu trigger");
 check(await mobile.locator("main").getAttribute("inert") === null, "Mobile-menu background remained inert after close");
+
+await mobile.locator(".atlas-nav__menu").click();
+await mobile.context().route(governmentUrl, (route) => route.fulfill({ contentType: "text/html", body: "<title>Capabilities</title>" }));
+const [capabilities] = await Promise.all([
+  mobile.waitForEvent("popup"),
+  mobile.locator(".mobile-nav__main").getByRole("link", { name: /Government Contracting/ }).click(),
+]);
+await capabilities.waitForLoadState();
+check(capabilities.url() === governmentUrl, "Mobile contracting link opened the wrong page");
+await capabilities.close();
+check(await mobile.locator("#mobile-nav").getAttribute("aria-hidden") === "true", "Contracting link left the mobile menu open");
+check(await focusReached(mobile, ".atlas-nav__menu"), "Contracting link did not restore mobile menu focus");
 
 await mobile.locator(".atlas-nav__menu").click();
 await mobile.locator(".mobile-nav__main").getByRole("link", { name: "Contact", exact: true }).click();
@@ -193,8 +206,12 @@ check(await journey.locator(".skip-link").evaluate((node) => document.activeElem
 await journey.keyboard.press("Enter");
 check(await journey.locator("main").evaluate((node) => document.activeElement === node), "Skip link did not move focus to main content");
 
+for (const location of [".atlas-nav__links", "main", "footer"]) {
+  const link = journey.locator(`${location} a[href="${governmentUrl}"]`);
+  check(await link.isVisible() && await link.getAttribute("target") === "_blank", `Missing contracting link in ${location}`);
+}
 const journeyNavHrefs = await journey.locator(".atlas-nav__links a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-check(JSON.stringify(journeyNavHrefs) === JSON.stringify(["/services", "/about", "/locations", "/faq", "/contact"]), `Desktop navigation hrefs changed: ${JSON.stringify(journeyNavHrefs)}`);
+check(JSON.stringify(journeyNavHrefs) === JSON.stringify(["/services", governmentUrl, "/about", "/locations", "/faq", "/contact"]), `Desktop navigation hrefs changed: ${JSON.stringify(journeyNavHrefs)}`);
 check((await journey.locator(".atlas-nav__quote").textContent())?.includes("Get a quote"), "Primary quote action label is incorrect");
 check(await journey.locator('.ria-service-strip a[href="/services#work"]').count() === 2, "Broad business service shortcuts do not lead to the complete business section");
 
@@ -209,6 +226,7 @@ await journey.goBack({ waitUntil: "networkidle" });
 check(await journey.getByRole("heading", { level: 1 }).textContent().then((value) => value?.includes("Insurance for Los Angeles")), "Browser Back did not restore the homepage");
 await journey.goForward({ waitUntil: "networkidle" });
 check(await journey.getByRole("heading", { level: 1 }).textContent().then((value) => value?.includes("Insurance for what you own")), "Browser Forward did not restore the services page");
+check(await journey.locator(`main a[href="${governmentUrl}"]`).isVisible(), "Services is missing the capabilities statement");
 const serviceIndexHrefs = await journey.locator(".services-ledger__index a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
 check(JSON.stringify(serviceIndexHrefs) === JSON.stringify(["#drive", "#property", "#work", "#weekend"]), `Services coverage index is incomplete: ${JSON.stringify(serviceIndexHrefs)}`);
 for (const [category, expected] of [["drive","auto"],["property","home"],["work","business"],["weekend","specialty"]]) {

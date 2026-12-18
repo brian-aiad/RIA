@@ -3,6 +3,7 @@ export const site = {
   tagline: "Independent insurance help on Venice Boulevard.",
   description:
     "Rafla Insurance Agency is an independent insurance brokerage serving individuals, families, and businesses from the Mar Vista neighborhood of Los Angeles since 2003. We help clients compare personal and commercial coverage, including auto, home, renters, general liability, workers' compensation, bonds, motorcycle, RV, boat, and specialty insurance.",
+  governmentContractingUrl: "https://raflainsurance.federalgovernment.info/",
   contact: {
     phone: "(310) 572-7246",
     phoneHref: "tel:+13105727246",

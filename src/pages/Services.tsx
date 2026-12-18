@@ -6,6 +6,7 @@ import { coverageEntries, serviceGroups } from "../data/atlas";
 import { images } from "../lib/images";
 import { usePageMeta } from "../lib/seo";
 import InteriorSignature from "../components/InteriorSignature";
+import { GovernmentContracting } from "../components/GovernmentContracting";
 import { site } from "../lib/site";
 
 const groupSignatureKinds = ["drive", "property", "work", "weekend"] as const;
@@ -64,6 +65,7 @@ export default function Services() {
               );
             })}
           </div>
+          <GovernmentContracting />
         </div>
       </section>
 
