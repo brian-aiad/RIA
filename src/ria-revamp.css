@@ -2654,9 +2654,9 @@ body { background: var(--agency-white); color: var(--agency-ink); font-family: v
   .mobile-quick-actions > a { border-right: 1px solid rgba(255,255,255,.2); }
   .mobile-quick-actions > :is(button, .mobile-quick-actions__quote) { color: var(--agency-navy); background: var(--agency-gold); }
   .mobile-quick-actions svg { width: 1rem; height: 1rem; flex: 0 0 auto; stroke-width: 1.9; }
-  .mobile-quick-actions span { display: grid; min-width: 0; gap: .18rem; font-size: .68rem; font-weight: 760; line-height: 1.05; }
-  .mobile-quick-actions small { overflow: hidden; color: rgba(255,255,255,.58); font-size: .46rem; font-weight: 700; letter-spacing: .08em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
-  .mobile-quick-actions :is(button, .mobile-quick-actions__quote) small { color: rgba(11,33,70,.66); }
+  .mobile-quick-actions span { display: grid; min-width: 0; gap: .18rem; font-size: .875rem; font-weight: 760; line-height: 1.05; }
+  .mobile-quick-actions small { overflow: hidden; color: #dce3ea; font-size: .625rem; font-weight: 700; letter-spacing: .08em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+  .mobile-quick-actions :is(button, .mobile-quick-actions__quote) small { color: var(--agency-navy); }
   .atlas-footer { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
 
   /* A shorter first visit: primary quote and call actions still appear first. */
@@ -2951,7 +2951,7 @@ body { background: var(--agency-white); color: var(--agency-ink); font-family: v
   .mobile-quick-actions { grid-template-columns: .82fr 1.18fr; }
   .mobile-quick-actions > a,
   .mobile-quick-actions > :is(button, .mobile-quick-actions__quote) { gap: .4rem; padding-inline: .5rem; }
-  .mobile-quick-actions span { font-size: .62rem; }
+  .mobile-quick-actions span { font-size: .8rem; }
   .brokerage-path__step,
   .brokerage-path__step + .brokerage-path__step,
   .ria-reviews blockquote { flex-basis: calc(100% - .9rem); }

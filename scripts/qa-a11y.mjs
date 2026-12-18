@@ -39,6 +39,19 @@ for (const viewport of viewports) {
         const nodes = violation.nodes.slice(0, 4).map((node) => node.target.join(" ")).join(", ");
         failures.push(`${viewport.name} ${route}: ${violation.id} (${violation.impact ?? "unknown"}) — ${nodes}`);
       }
+      if (viewport.name === "modern-phone" && route === "/") {
+        await page.locator(".government-brief").scrollIntoViewIfNeeded();
+        await page.locator(".mobile-quick-actions.is-visible").waitFor({ timeout: 3000 });
+        const actions = await new AxeBuilder({ page })
+          .include(".mobile-quick-actions")
+          .withRules(["color-contrast"])
+          .analyze();
+        scans += 1;
+        rulePasses += actions.passes.length;
+        for (const violation of actions.violations) {
+          failures.push(`Mobile quick actions: ${violation.id} — ${violation.nodes.map(node => node.target.join(" ")).join(", ")}`);
+        }
+      }
     } catch (error) {
       failures.push(`${viewport.name} ${route}: ${error.message}`);
     } finally {
