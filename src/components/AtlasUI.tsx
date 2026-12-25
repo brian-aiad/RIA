@@ -1,3 +1,4 @@
+import { arrowFeedback } from "../lib/interactions";
 import type { ImgHTMLAttributes, ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -35,8 +36,8 @@ export function AtlasButton({
 }) {
   const className = `atlas-button atlas-button--${tone}`;
   const content = <>{children}<ArrowUpRight aria-hidden="true" size={16} strokeWidth={2.2} /></>;
-  if (to) return <Link className={className} to={to}>{content}</Link>;
-  return <button type="button" className={className} onClick={onClick}>{content}</button>;
+  if (to) return <Link {...arrowFeedback} className={className} to={to}>{content}</Link>;
+  return <button {...arrowFeedback} type="button" className={className} onClick={onClick}>{content}</button>;
 }
 
 export function AtlasImage({

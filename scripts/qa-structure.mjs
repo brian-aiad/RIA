@@ -102,6 +102,8 @@ for (const route of routes) {
         unsafeBlanks,
         brokenHashes,
         forms: document.forms.length,
+        direct: Boolean(document.querySelector('#quote-request .quote-direct a[href="tel:+13105727246"]') &&
+          document.querySelector('#quote-request .quote-direct a[href="sms:+12138795955"]')),
         description,
         canonical: document.querySelector('link[rel="canonical"]')?.href ?? "",
         ogTitle: text('meta[property="og:title"]'),
@@ -130,7 +132,7 @@ for (const route of routes) {
     check(result.emptyHrefs.length === 0, `${label}: empty hrefs: ${result.emptyHrefs.join(", ")}`);
     check(result.unsafeBlanks.length === 0, `${label}: unsafe new-window links: ${result.unsafeBlanks.join(", ")}`);
     check(result.brokenHashes.length === 0, `${label}: missing hash targets: ${result.brokenHashes.join(", ")}`);
-    check(result.forms === (route === "/contact" ? 1 : 0), `${label}: unexpected form count ${result.forms}`);
+    check(result.forms === (route === "/contact" && !result.direct ? 1 : 0), `${label}: unexpected form count ${result.forms}`);
     check(result.description.length >= 70 && result.description.length <= 170, `${label}: meta description length ${result.description.length}`);
     check(result.canonical.startsWith("https://www.raflainsurance.com/"), `${label}: invalid canonical ${result.canonical}`);
     check(result.ogTitle === result.title, `${label}: Open Graph title differs from document title`);
@@ -264,7 +266,9 @@ for (const route of ["/", "/contact"]) {
   const page = await forcedColorsContext.newPage();
   try {
     await page.goto(`${base}${route}`, { waitUntil: "networkidle", timeout: 20_000 });
-    const primary = page.locator("main button").first();
+    const primary = page.locator(route === "/contact"
+      ? '#quote-request button[type="submit"], .quote-direct a[href^="tel:"]'
+      : ".ria-hero .atlas-button").first();
     await primary.focus();
     const result = await primary.evaluate((node) => {
       const style = getComputedStyle(node);

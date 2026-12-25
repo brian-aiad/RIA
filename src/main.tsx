@@ -11,6 +11,7 @@ import "./ria-revamp.css";
 import "./refinement.css";
 import "./premium-pages.css";
 import "./premium-motion.css";
+import "./interactions.css";
 
 const rootEl = document.getElementById("root")!;
 const isDeployedHost = /(^|\.)raflainsurance\.com$|\.vercel\.app$/.test(window.location.hostname);

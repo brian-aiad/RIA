@@ -48,7 +48,13 @@ for (const route of ["/", ...publicRoutes]) {
   check(!html.includes('id="root"></div>'), `${route}: empty app shell`);
   check(!/noindex/.test(html), `${route}: unexpected noindex`);
   check(!html.includes("Open preparation guide") && !html.includes("Prepare for a quote"), `${route}: obsolete quote-guide CTA remains in prerendered HTML`);
-  if (route === "/contact") check(html.includes('id="quote-request"') && html.includes('id="quote-name"'), "Contact request form is missing from prerendered HTML");
+  if (route === "/contact") {
+    const online = process.env.QA_DIST_DIR === "dist-review" || Boolean(process.env.RESEND_API_KEY?.trim() && process.env.QUOTE_FROM_EMAIL?.trim());
+    check(html.includes('id="quote-request"') && (online
+      ? html.includes('id="quote-name"') && html.includes('id="quote-message"')
+      : html.includes('class="quote-direct"') && html.includes('href="tel:+13105727246"') && html.includes('href="sms:+12138795955"') && !html.includes('<form')),
+    "Contact page must match the configured quote channel");
+  }
 }
 
 for (const host of ["raflainsurance.com", "www.raflainsurance.com"]) {

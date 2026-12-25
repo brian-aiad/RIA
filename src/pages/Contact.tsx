@@ -21,7 +21,7 @@ export default function Contact() {
   return (
     <main id="main-content" className="atlas-page contact-file">
       <BreadcrumbSchema crumbs={[{ name: "Home", url: "https://www.raflainsurance.com/" }, { name: "Contact", url: "https://www.raflainsurance.com/contact" }]} />
-      <DossierHeader index="C1" eyebrow="Contact Rafla Insurance" title="Let’s talk about your insurance." lede="Request a quote below, or reach our Mar Vista office by phone, text, or email." image={images.clients.contactFrontDesk} imageAlt="A sunlit meeting area with navy guest chairs and a walnut desk" />
+      <DossierHeader index="C1" eyebrow="Contact Rafla Insurance" title="Let’s talk about your insurance." lede="Reach our Mar Vista office for a quote, a policy change, or help with a document." image={images.clients.contactFrontDesk} imageAlt="A sunlit meeting area with navy guest chairs and a walnut desk" />
 
       <QuoteRequestForm />
 

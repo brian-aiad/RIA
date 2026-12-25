@@ -1,3 +1,5 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { clearDraft, DraftContext, type QuoteDraft } from "./lib/quoteDraft";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -22,11 +24,35 @@ import NoLicenseInsuranceLosAngeles from "./pages/NoLicenseInsuranceLosAngeles";
 import CommercialAutoInsuranceLosAngeles from "./pages/CommercialAutoInsuranceLosAngeles";
 import NotFound from "./pages/NotFound";
 
+// Keep draft protection across routes without rendering the whole page on first edit.
+function QuoteDraftProvider({ children }: { children: ReactNode }) {
+  const [dirty, setDirty] = useState(false);
+  const [draft] = useState<QuoteDraft>(() => ({ setDirty }));
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!draft.fields) return;
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    const forget = (event: PageTransitionEvent) => {
+      if (!event.persisted) clearDraft(draft);
+    };
+    window.addEventListener("beforeunload", warn);
+    window.addEventListener("pagehide", forget);
+    return () => {
+      window.removeEventListener("beforeunload", warn);
+      window.removeEventListener("pagehide", forget);
+    };
+  }, [draft, dirty]);
+
+  return <DraftContext.Provider value={draft}>{children}</DraftContext.Provider>;
+}
+
 export default function App() {
   const location = useLocation();
-
   return (
-    <>
+    <QuoteDraftProvider>
       <ScrollToTop />
 
       <div className="min-h-dvh flex flex-col bg-[#f6f4ed]">
@@ -55,6 +81,6 @@ export default function App() {
         <Footer />
       </div>
 
-    </>
+    </QuoteDraftProvider>
   );
 }

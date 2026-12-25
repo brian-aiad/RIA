@@ -6,6 +6,11 @@ import { quoteEndpoint } from "./server/viteQuote";
 // https://vitejs.dev/config/
 export default defineConfig(({ isSsrBuild, mode }) => ({
   plugins: [react(), quoteEndpoint(mode)],
+  // Expose only availability. The sender and key stay on the server.
+  define: {
+    "import.meta.env.QUOTE_OFFLINE": JSON.stringify(mode === "production" &&
+      !(process.env.RESEND_API_KEY?.trim() && process.env.QUOTE_FROM_EMAIL?.trim())),
+  },
 
   base: "/",
 

@@ -30,7 +30,7 @@ npm run review:check
 
 ## Contact email
 
-Public email links use `contact@raflainsurance.com`. The quote-request form at `/contact#quote-request` collects name, email, optional phone, coverage choice, and a message for delivery to the agency inbox. It is a contact request, not an insurance application, and has no file uploads. Direct email links continue to use the visitor’s email application.
+Public email links use `contact@raflainsurance.com`. When enabled, the quote-request form at `/contact#quote-request` collects name, email, optional phone, coverage choice, and a message for delivery to the agency inbox. It is a contact request, not an insurance application, and has no file uploads. Direct email links continue to use the visitor’s email application.
 
 ## Full-site settings after release approval
 
@@ -146,7 +146,13 @@ These vector accents add no image requests or animation-library dependencies.
 
 All quote CTAs are real links to `/contact#quote-request`; category CTAs retain a supported `coverage=auto|home|business|specialty` query value. The former preparation dialog and its lazy-loaded code have been removed. The contact anchor supports direct links, keyboard focus, and repeated navigation from the same page.
 
+### Interaction checks
+
+See the [route and control inventory](docs/INTERACTION_INVENTORY.md) for keyboard behavior, recovery paths and motion choices. For the isolated browser matrix, build the review site and a production site without mail credentials. Serve them with `npm run preview:review -- --host 127.0.0.1 --port 4176` and `npm run preview -- --host 127.0.0.1 --port 4175`. Run `npm run qa:interaction-system`. The suite requires loopback addresses, intercepts quote requests and records synthetic examples in the ignored output directory. Run `qa:quote-form` against the review server.
+
 ### Quote email delivery
+
+Production shows the agency phone and SMS links at the same anchor when either mail setting is missing at build time. Rebuild after changing settings. The browser receives only an availability flag. Development and local review retain the form for isolated tests. Unsent details and a retry key stay in memory during internal navigation. Reloading or closing the page can discard them.
 
 The Contact form posts to `/api/quote`. The server validates input, enforces a fixed
 recipient (`raflainsurance@gmail.com`), and sends a navy/gold HTML email plus a plain

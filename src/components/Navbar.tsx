@@ -1,3 +1,4 @@
+import { arrowFeedback } from "../lib/interactions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Mail, MapPin, Menu, MessageSquareText, Phone, ShieldCheck, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
@@ -117,7 +118,9 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!open) return;
-    const timer = window.setTimeout(() => panelRef.current?.querySelector<HTMLElement>("a,button")?.focus(), 0);
+    const panel = panelRef.current;
+    if (panel) panel.scrollTop = 0;
+    const timer = window.setTimeout(() => panel?.querySelector<HTMLElement>("a,button")?.focus({ preventScroll: true }), 0);
     document.documentElement.classList.add("nav-open");
     document.body.classList.add("nav-open");
     const background = Array.from(document.querySelectorAll<HTMLElement>(
@@ -174,7 +177,7 @@ export default function Navbar() {
         </nav>
         <div className="atlas-nav__actions">
           <span className="atlas-nav__languages">EN / ES / AR</span>
-          <Link to="/contact#quote-request" className="atlas-nav__quote">Get a quote <ArrowUpRight size={15} /></Link>
+          <Link {...arrowFeedback} to="/contact#quote-request" className="atlas-nav__quote">Get a quote <ArrowUpRight size={15} /></Link>
           <button ref={triggerRef} type="button" className="atlas-nav__menu" onClick={() => setOpen(true)} aria-expanded={open} aria-haspopup="dialog" aria-controls="mobile-nav" aria-label="Open navigation"><Menu /></button>
         </div>
       </div>

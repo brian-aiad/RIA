@@ -117,8 +117,9 @@ await landscape.locator(".ria-hero__actions .atlas-button").click();
 check(await focusReached(landscape, "#quote-request"), "Landscape quote navigation did not focus form");
 const landscapeFormMetrics = await landscape.locator("#quote-request").evaluate(node => ({ width: node.getBoundingClientRect().width, viewport: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth }));
 check(landscapeFormMetrics.overflow <= 1, `Landscape quote form overflows: ${JSON.stringify(landscapeFormMetrics)}`);
-await landscape.locator('#quote-request button[type="submit"]').scrollIntoViewIfNeeded();
-check(await landscape.locator('#quote-request button[type="submit"]').isVisible(), "Landscape cannot reach the quote submit action");
+const landscapeAction = landscape.locator('#quote-request button[type="submit"], .quote-direct a[href^="tel:"]');
+await landscapeAction.scrollIntoViewIfNeeded();
+check(await landscapeAction.isVisible(), "Landscape cannot reach the primary quote action");
 await landscape.close();
 await webkitBrowser.close();
 
@@ -233,8 +234,13 @@ for (const [category, expected] of [["drive","auto"],["property","home"],["work"
   await journey.goto(`${base}/services`, { waitUntil: "networkidle" });
   await journey.locator(`#${category} > .service-ledger__quote`).click();
   await journey.waitForURL(`**/contact?coverage=${expected}#quote-request`);
-  await journey.waitForFunction(value => document.querySelector("#quote-coverage")?.value === value, expected, { timeout: 1000 }).catch(() => {});
-  check(await journey.locator("#quote-coverage").inputValue() === expected, `${category} quote link did not preselect ${expected}`);
+  await journey.locator("#quote-request").waitFor();
+  if (await journey.locator(".quote-direct").count()) {
+    const labels = { auto: "Auto insurance", business: "Business insurance", home: "Home or renters insurance", specialty: "Specialty insurance or a filing" };
+    check(await journey.locator("#quote-request .ria-kicker").textContent() === labels[expected], `${category} lost coverage context`);
+  } else {
+    check(await journey.locator("#quote-coverage").inputValue() === expected, `${category} quote link did not preselect ${expected}`);
+  }
   check(await focusReached(journey, "#quote-request"), `${category} quote link did not focus the form`);
 }
 

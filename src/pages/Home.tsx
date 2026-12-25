@@ -56,7 +56,7 @@ export default function Home() {
           <div className="ria-hero__copy hero-copy-enter">
             <p className="ria-kicker">Independent insurance agency · Mar Vista · Since 2003</p>
             <h1>Insurance for Los Angeles, <span>explained by a local broker.</span></h1>
-            <p className="ria-hero__lede">Rafla is an independent agency—not an insurance company. We review available programs for auto, home, commercial, workers’ compensation, bonds, and specialty coverage from our Venice Boulevard office.</p>
+            <p className="ria-hero__lede">From our Venice Boulevard office, we help you compare auto, home, and business insurance from multiple carriers. We also review workers’ compensation, bonds, and specialty coverage.</p>
             <div className="ria-hero__actions">
               <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton>
               <a href={site.contact.phoneHref} aria-label={`Call Rafla Insurance Agency at ${site.contact.phone}`}><Phone size={17} /><span>Call agency</span></a>
@@ -199,7 +199,7 @@ export default function Home() {
         </div>
       </section>
 
-      <QuoteBand title="Tell us what needs protecting." text="Tell us what coverage you need. Send a short request, and the agency will follow up with you." />
+      <QuoteBand title="Tell us what needs protecting." text="Tell us what you want to insure and when you need coverage. We’ll help you compare your options." />
     </main>
   );
 }

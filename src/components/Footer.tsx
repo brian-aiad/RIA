@@ -69,7 +69,10 @@ export default function Footer() {
         </section>
         <div className="footer-directory__bottom">
           <p>© {new Date().getFullYear()} Rafla Insurance Agency, Inc.</p>
-          <nav aria-label="Legal and page navigation"><Link to="/privacy">Privacy</Link><Link to="/accessibility">Accessibility</Link><button type="button" onClick={() => window.scrollTo({ top: 0 })}>Back to top <ArrowUp aria-hidden="true" size={13} /></button></nav>
+          <nav aria-label="Legal and page navigation"><Link to="/privacy">Privacy</Link><Link to="/accessibility">Accessibility</Link><button type="button" onClick={() => {
+            document.getElementById("main-content")?.focus({ preventScroll: true });
+            window.scrollTo({ top: 0 });
+          }}>Back to top <ArrowUp aria-hidden="true" size={13} /></button></nav>
         </div>
         <p className="footer-directory__disclaimer">Coverage, eligibility, discounts, pricing, and processing times vary by carrier and policy. Website content is general information and does not bind, amend, or guarantee coverage. Coverage is effective only when confirmed by the carrier or agency in writing.</p>
       </div>
