@@ -27,6 +27,9 @@ const routes = [
   "/insurance/westchester",
   "/insurance/inglewood",
   "/insurance/ladera-heights",
+  "/insurance/constructor",
+  "/insurance/__proto__",
+  "/insurance/oops",
   "/this-page-does-not-exist",
 ];
 
@@ -173,6 +176,7 @@ for (const suite of suites) {
         return {
           h1Count: document.querySelectorAll("main h1").length,
           h1Text: document.querySelector("main h1")?.textContent?.trim() ?? "",
+          robots: document.querySelector('meta[name="robots"]')?.content ?? "",
           horizontalOverflow: root.scrollWidth - root.clientWidth,
           brokenImages,
           hiddenContent,
@@ -183,7 +187,9 @@ for (const suite of suites) {
       const problems = [];
       if (result.h1Count !== 1) problems.push(`${result.h1Count} H1 elements`);
       if (route === "/" && !result.h1Text.includes("Insurance for Los Angeles")) problems.push(`unexpected home H1: ${result.h1Text}`);
-      if (route === "/this-page-does-not-exist" && !result.h1Text.includes("couldn’t find")) problems.push(`unexpected 404 H1: ${result.h1Text}`);
+      if (["/this-page-does-not-exist", "/insurance/constructor", "/insurance/__proto__", "/insurance/oops"].includes(route) && !result.h1Text.includes("couldn’t find")) problems.push(`unexpected 404 H1: ${result.h1Text}`);
+      if (route.startsWith("/insurance/") && ["/insurance/constructor", "/insurance/__proto__", "/insurance/oops"].includes(route) && result.robots !== "noindex, nofollow, noarchive") problems.push(`unexpected 404 robots directive: ${result.robots}`);
+      if (route === "/insurance/mar-vista" && result.robots.startsWith("noindex")) problems.push(`valid city page unexpectedly noindexed: ${result.robots}`);
       if (route !== "/" && result.h1Text.includes("Insurance for Los Angeles")) problems.push("homepage fallback rendered for a deep route");
       if (result.horizontalOverflow > 1) problems.push(`${result.horizontalOverflow}px horizontal overflow`);
       if (result.brokenImages.length) problems.push(`broken images: ${result.brokenImages.join(", ")}`);

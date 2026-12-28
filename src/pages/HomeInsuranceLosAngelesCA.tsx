@@ -5,7 +5,7 @@ const config: CoverageBriefConfig = {
   eyebrow: "Home & renters insurance",
   title: "Home and renters insurance in Los Angeles.",
   lede: "Homeowners, renters, condo, and landlord coverage reviewed through the details that actually shape the policy.",
-  metaTitle: "Home & Renters Insurance Los Angeles CA | Rafla Insurance",
+  metaTitle: "Home & Renters Insurance Los Angeles | Rafla Agency",
   metaDescription: "Review homeowners, renters, condo and landlord insurance with a Mar Vista independent broker serving Los Angeles and the Westside.",
   canonical: "https://www.raflainsurance.com/home-insurance-los-angeles-ca",
   image: "/images/editorial/guide-home.webp",

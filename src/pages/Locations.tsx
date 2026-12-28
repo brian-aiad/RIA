@@ -11,14 +11,14 @@ import { site } from "../lib/site";
 
 export default function Locations() {
   usePageMeta({
-    title: "Mar Vista Insurance Office & Westside Service Areas | Rafla",
+    title: "Mar Vista Office & Westside Areas | Rafla Insurance",
     description: "Visit Rafla Insurance at 12240 Venice Blvd Suite 2 in Mar Vista. Serving Palms, Culver City, Venice, Santa Monica, Marina del Rey and the Westside.",
     canonical: "https://www.raflainsurance.com/locations",
   });
 
   return (
     <main id="main-content" className="atlas-page locations-file">
-      <LocalBusinessSchema url="https://www.raflainsurance.com/" areaServed={cities.map((city) => `${city.name}, CA`)} />
+      <LocalBusinessSchema areaServed={cities.map((city) => `${city.name}, CA`)} />
       <BreadcrumbSchema crumbs={[{ name: "Home", url: "https://www.raflainsurance.com/" }, { name: "Locations", url: "https://www.raflainsurance.com/locations" }]} />
       <DossierHeader index="LA" eyebrow="Your Mar Vista insurance office" title="Your insurance office is on Venice Boulevard." lede="Visit Rafla in Mar Vista or call from anywhere in the surrounding Los Angeles area. The office serves households and businesses across the Westside and nearby communities." image="/images/agency/office-venice-v2.webp" imageAlt="Rafla Insurance Agency’s office building on Venice Boulevard">
         <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton>

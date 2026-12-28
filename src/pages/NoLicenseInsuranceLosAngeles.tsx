@@ -5,7 +5,7 @@ const config: CoverageBriefConfig = {
   eyebrow: "Specialty license situations",
   title: "Auto insurance for specialty license situations.",
   lede: "Foreign-license, newly licensed, vehicle-owner, and restricted-license situations are reviewed case by case under available carrier rules.",
-  metaTitle: "Specialty Auto Insurance Situations Los Angeles | Rafla Insurance",
+  metaTitle: "Auto Insurance License Questions | Rafla Los Angeles",
   metaDescription: "Discuss foreign-license, newly licensed and other nonstandard auto-insurance situations with a multilingual independent broker in Los Angeles.",
   canonical: "https://www.raflainsurance.com/no-license-auto-insurance-los-angeles",
   image: "/images/editorial/guide-license.webp",

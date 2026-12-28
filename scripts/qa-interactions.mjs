@@ -170,7 +170,7 @@ await reduced.goto(`${base}/auto-insurance-los-angeles-ca`, { waitUntil: "networ
 check(await reduced.locator('img[src*="guide-auto"]').first().isVisible(), "People-free auto image is not referenced on the auto coverage page");
 
 await reduced.goto(`${base}/privacy`, { waitUntil: "networkidle" });
-check(await reduced.getByRole("heading", { name: "Quote-request form" }).isVisible(), "Privacy notice does not explain the quote-request form");
+check(await reduced.getByRole("heading", { name: "Online quote requests" }).isVisible(), "Privacy notice does not explain online quote requests");
 check(await reduced.getByText(/Vercel hosts the site and provides Web Analytics and Speed Insights/).isVisible(), "Analytics disclosure is missing");
 check(await reduced.getByRole("heading", { name: "Browser privacy signals and online tracking" }).isVisible(), "Browser privacy-signal disclosure is missing");
 check(await reduced.getByText(/Do Not Track and Global Privacy Control signals do not change its current behavior/).isVisible(), "Do Not Track and Global Privacy Control behavior is unclear");

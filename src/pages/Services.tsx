@@ -2,7 +2,7 @@ import { ArrowRight, Check, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AtlasButton, AtlasEyebrow, AtlasImage, DossierHeader, QuoteBand, SectionFolio } from "../components/AtlasUI";
 import BreadcrumbSchema from "../components/seo/BreadcrumbSchema";
-import { coverageEntries, serviceGroups } from "../data/atlas";
+import { serviceGroups } from "../data/atlas";
 import { images } from "../lib/images";
 import { usePageMeta } from "../lib/seo";
 import InteriorSignature from "../components/InteriorSignature";
@@ -18,6 +18,14 @@ const groupQuoteTypes: Record<(typeof serviceGroups)[number]["id"], "auto" | "ho
   work: "business",
   weekend: "specialty",
 };
+
+const guideLinks = [
+  { title: "Auto insurance", short: "Coverage, drivers, and the way your vehicle is used.", href: "/auto-insurance-los-angeles-ca" },
+  { title: "Home & renters", short: "Property, belongings, loss of use, and liability.", href: "/home-insurance-los-angeles-ca" },
+  { title: "SR-22 filing", short: "California proof requirements and eligible policies.", href: "/sr22-insurance-los-angeles" },
+  { title: "Specialty license situations", short: "A document-first review of license and policy questions.", href: "/no-license-auto-insurance-los-angeles" },
+  { title: "Commercial auto", short: "Business vehicles, drivers, and everyday operations.", href: "/commercial-auto-insurance-los-angeles" },
+] as const;
 
 export default function Services() {
   usePageMeta({
@@ -75,7 +83,7 @@ export default function Services() {
           <div className="services-briefs__copy motion-reveal"><h2>Coverage guides</h2></div>
           <div className="mobile-swipe-hint mobile-swipe-hint--ink"><span />Swipe through coverage guides</div>
           <div className="services-briefs__list" role="region" aria-label="Coverage guides">
-            {coverageEntries.slice(0, 4).map((entry) => <Link key={entry.key} to={entry.href} className="motion-reveal"><span>{entry.number}</span><strong>{entry.title}</strong><p>{entry.short}</p><ArrowRight size={18} /></Link>)}
+            {guideLinks.map((entry, index) => <Link key={entry.href} to={entry.href} className="motion-reveal"><span>{String(index + 1).padStart(2, "0")}</span><strong>{entry.title}</strong><p>{entry.short}</p><ArrowRight size={18} /></Link>)}
           </div>
         </div>
       </section>

@@ -1,6 +1,4 @@
 interface LocalBusinessSchemaProps {
-  /** Override the page URL (defaults to homepage) */
-  url?: string;
   /** Override or extend areaServed list (first entry should be the current city) */
   areaServed?: string[];
 }
@@ -22,7 +20,6 @@ const DEFAULT_AREA_SERVED = [
 ];
 
 export default function LocalBusinessSchema({
-  url = "https://www.raflainsurance.com/",
   areaServed = DEFAULT_AREA_SERVED,
 }: LocalBusinessSchemaProps) {
   const data = {
@@ -34,7 +31,7 @@ export default function LocalBusinessSchema({
       identifier: "CA Agency License 0D95584",
       description: "Independent insurance broker in the Mar Vista neighborhood of Los Angeles offering personal and commercial insurance in English, Spanish, and Arabic.",
       foundingDate: "2003",
-      url,
+      url: "https://www.raflainsurance.com/",
       telephone: "+1-310-572-7246",
       faxNumber: "+1-310-572-7247",
       image: [

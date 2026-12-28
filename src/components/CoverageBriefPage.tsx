@@ -52,7 +52,7 @@ export default function CoverageBriefPage({ config }: { config: CoverageBriefCon
 
   return (
     <main id="main-content" className="atlas-page coverage-brief">
-      <LocalBusinessSchema url="https://www.raflainsurance.com/" areaServed={["Los Angeles, CA", "Mar Vista", "Los Angeles Westside"]} />
+      <LocalBusinessSchema areaServed={["Los Angeles, CA", "Mar Vista", "Los Angeles Westside"]} />
       <BreadcrumbSchema crumbs={[{ name: "Home", url: "https://www.raflainsurance.com/" }, { name: "Services", url: "https://www.raflainsurance.com/services" }, { name: config.eyebrow, url: config.canonical }]} />
       <DossierHeader index={config.index} eyebrow={config.eyebrow} title={config.title} lede={config.lede} image={config.image} imageAlt={config.imageAlt}>
         <AtlasButton tone="navy" to={`/contact?coverage=${quoteType}#quote-request`}>Get a quote</AtlasButton>

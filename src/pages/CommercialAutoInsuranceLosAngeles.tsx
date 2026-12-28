@@ -5,7 +5,7 @@ const config: CoverageBriefConfig = {
   eyebrow: "Commercial auto insurance",
   title: "Commercial auto insurance for Los Angeles businesses.",
   lede: "Practical protection for the vehicles, drivers, and daily operations that keep your business moving.",
-  metaTitle: "Commercial Auto Insurance Los Angeles | Rafla Insurance Agency",
+  metaTitle: "Commercial Auto Insurance Los Angeles | Rafla Agency",
   metaDescription: "Commercial auto insurance for Los Angeles contractors, service businesses, fleets and local firms from a Mar Vista independent broker.",
   canonical: "https://www.raflainsurance.com/commercial-auto-insurance-los-angeles",
   image: "/images/editorial/guide-commercial.webp",

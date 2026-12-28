@@ -1,11 +1,12 @@
 import { ArrowRight, Building2, Car, FileCheck2, Home, MapPin, Phone } from "lucide-react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { AtlasButton, AtlasEyebrow, DossierHeader, QuoteBand, SectionFolio } from "../components/AtlasUI";
 import BreadcrumbSchema from "../components/seo/BreadcrumbSchema";
 import LocalBusinessSchema from "../components/seo/LocalBusinessSchema";
 import { cities, cityMap } from "../data/atlas";
 import { usePageMeta } from "../lib/seo";
 import { site } from "../lib/site";
+import NotFound from "./NotFound";
 
 const groupCopy = {
   home: "These nearby neighborhoods are a short trip from Rafla’s Venice Boulevard office. Clients commonly call about household vehicles, renters or homeowners coverage, and small-business policies.",
@@ -39,10 +40,10 @@ const cityVisuals: Record<string, { image: string; alt: string }> = {
 
 export default function CityLanding() {
   const { citySlug } = useParams<{ citySlug: string }>();
-  const city = citySlug ? cityMap[citySlug] : undefined;
+  const city = citySlug && Object.hasOwn(cityMap, citySlug) ? cityMap[citySlug] : undefined;
   const canonical = city ? `https://www.raflainsurance.com/insurance/${city.slug}` : "https://www.raflainsurance.com/404";
-  usePageMeta({ title: city ? `Insurance Broker Serving ${city.name}, CA | Rafla Insurance` : "Page Not Found | Rafla Insurance", description: city ? `Independent insurance broker serving ${city.name}, CA for auto, home, renters, business, workers’ compensation, SR-22 and specialty coverage.` : "The requested page could not be found.", canonical });
-  if (!city) return <Navigate to="/404" replace />;
+  usePageMeta({ title: city ? `Insurance Broker Serving ${city.name}, CA | Rafla Insurance` : "Page Not Found | Rafla Insurance", description: city ? `Independent insurance broker serving ${city.name}, CA for auto, home, renters, business, workers’ compensation, SR-22 and specialty coverage.` : "The requested page could not be found.", canonical, robots: city ? undefined : "noindex, nofollow, noarchive" });
+  if (!city) return <NotFound />;
 
   const nearby = cities
     .filter((item) => item.slug !== city.slug)
@@ -51,10 +52,11 @@ export default function CityLanding() {
       return priority(a) - priority(b);
     })
     .slice(0, 4);
-  const visual = cityVisuals[city.slug];
+  const visual = Object.hasOwn(cityVisuals, city.slug) ? cityVisuals[city.slug] : undefined;
+  if (!visual) return <NotFound />;
   return (
     <main id="main-content" className="atlas-page city-file">
-      <LocalBusinessSchema url={canonical} areaServed={[`${city.name}, CA`, "Los Angeles, CA"]} />
+      <LocalBusinessSchema areaServed={[`${city.name}, CA`, "Los Angeles, CA"]} />
       <BreadcrumbSchema crumbs={[{name:"Home",url:"https://www.raflainsurance.com/"},{name:"Service areas",url:"https://www.raflainsurance.com/locations"},{name:city.name,url:canonical}]} />
       <DossierHeader index={city.zips[0]} eyebrow={`Insurance near ${city.name}`} title={city.slug === "mar-vista" ? "Your neighborhood insurance agency in Mar Vista." : `Insurance guidance for ${city.name}, from nearby Mar Vista.`} lede={`${city.note} Serving ZIP codes ${city.zips.join(", ")}.`} image={visual.image} imageAlt={visual.alt}>
         <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton><a className="coverage-brief__call" href={site.contact.phoneHref}><Phone size={15}/>{site.contact.phone}</a>

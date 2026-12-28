@@ -41,14 +41,14 @@ const serviceMarks = [
 
 export default function Home() {
   usePageMeta({
-    title: "Rafla Insurance Agency | Independent Broker in Mar Vista, Los Angeles",
+    title: "Rafla Insurance | Independent Los Angeles Broker",
     description: "Independent insurance broker on Venice Boulevard in Mar Vista for auto, home, renters, commercial, workers’ compensation, bonds, SR-22 and specialty coverage.",
     canonical: "https://www.raflainsurance.com/",
   });
 
   return (
     <main id="main-content" className="atlas-page ria-home">
-      <LocalBusinessSchema url="https://www.raflainsurance.com/" areaServed={["Mar Vista", "Los Angeles Westside", "Los Angeles, CA"]} />
+      <LocalBusinessSchema areaServed={["Mar Vista", "Los Angeles Westside", "Los Angeles, CA"]} />
       <FAQSchema questions={homeFaqs.map((faq) => ({ q: faq.question, a: faq.answer }))} />
 
       <section className="ria-hero">

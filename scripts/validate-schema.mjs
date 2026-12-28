@@ -38,9 +38,8 @@ const NO_INSURANCE_AGENCY = new Set([
   "/accessibility",
 ]);
 
-// Pages where InsuranceAgency url must be the homepage (not the page's own URL).
-// City pages (/insurance/*) are allowed to have their own canonical URL.
-// All other pages with InsuranceAgency must use the homepage URL.
+// The same InsuranceAgency entity appears on each page. Keep its public URL
+// and @id stable. Page canonicals and breadcrumbs carry city-specific URLs.
 const HOMEPAGE_URL = "https://www.raflainsurance.com/";
 
 let totalFiles = 0;
@@ -139,14 +138,11 @@ for (const { path: htmlPath, route } of files) {
     check(routeKey, !hasInsuranceAgency, "InsuranceAgency must NOT appear on this page (see SKILL.md)");
   } else {
     check(routeKey, hasInsuranceAgency, "Missing InsuranceAgency schema");
-    // For non-city pages, InsuranceAgency url must be homepage, not the page's own URL.
-    if (hasInsuranceAgency && !routeKey.startsWith("/insurance/")) {
+    if (hasInsuranceAgency) {
       const agencyBlock = blocks.find(b => b["@type"] === "InsuranceAgency");
-      if (agencyBlock && agencyBlock.url && agencyBlock.url !== HOMEPAGE_URL) {
-        check(routeKey, false,
-          `InsuranceAgency url="${agencyBlock.url}" must be homepage "${HOMEPAGE_URL}" on non-city pages`);
-      } else if (agencyBlock && agencyBlock.url) {
-        pass(routeKey, `InsuranceAgency url="${agencyBlock.url}" ✓`);
+      if (agencyBlock) {
+        check(routeKey, agencyBlock.url === HOMEPAGE_URL, "InsuranceAgency must keep the agency homepage URL");
+        check(routeKey, agencyBlock["@id"] === `${HOMEPAGE_URL}#agency`, "InsuranceAgency must keep the shared agency @id");
       }
     }
   }
