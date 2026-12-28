@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import { ArrowRight, Clock3, ExternalLink, Languages, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AtlasButton, AtlasEyebrow, DossierHeader, SectionFolio } from "../components/AtlasUI";
@@ -21,7 +22,7 @@ export default function Locations() {
       <LocalBusinessSchema areaServed={cities.map((city) => `${city.name}, CA`)} />
       <BreadcrumbSchema crumbs={[{ name: "Home", url: "https://www.raflainsurance.com/" }, { name: "Locations", url: "https://www.raflainsurance.com/locations" }]} />
       <DossierHeader index="LA" eyebrow="Your Mar Vista insurance office" title="Your insurance office is on Venice Boulevard." lede="Visit Rafla in Mar Vista or call from anywhere in the surrounding Los Angeles area. The office serves households and businesses across the Westside and nearby communities." image="/images/agency/office-venice-v2.webp" imageAlt="Rafla Insurance Agency’s office building on Venice Boulevard">
-        <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton>
+        <AtlasButton tone="navy" to={quoteLink()}>Get a quote</AtlasButton>
         <a className="coverage-brief__call" href={site.contact.mapsHref} target="_blank" rel="noopener noreferrer">Directions <ExternalLink size={14} /></a>
       </DossierHeader>
 

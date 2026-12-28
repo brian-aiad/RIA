@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -58,7 +59,7 @@ export default function Home() {
             <h1>Insurance for Los Angeles, <span>explained by a local broker.</span></h1>
             <p className="ria-hero__lede">From our Venice Boulevard office, we help you compare auto, home, and business insurance from multiple carriers. We also review workers’ compensation, bonds, and specialty coverage.</p>
             <div className="ria-hero__actions">
-              <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton>
+              <AtlasButton tone="navy" to={quoteLink()}>Get a quote</AtlasButton>
               <a href={site.contact.phoneHref} aria-label={`Call Rafla Insurance Agency at ${site.contact.phone}`}><Phone size={17} /><span>Call agency</span></a>
               <a href={site.contact.textHref} aria-label={`Text Ash at ${site.contact.text}`}><MessageSquareText size={17} /><span>Text Ash <small>{site.contact.text}</small></span></a>
               <a href={site.contact.mapsHref} target="_blank" rel="noopener noreferrer"><MapPin size={17} /><span>Directions</span></a>

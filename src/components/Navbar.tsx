@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import { arrowFeedback } from "../lib/interactions";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Mail, MapPin, Menu, MessageSquareText, Phone, ShieldCheck, X } from "lucide-react";
@@ -177,7 +178,7 @@ export default function Navbar() {
         </nav>
         <div className="atlas-nav__actions">
           <span className="atlas-nav__languages">EN / ES / AR</span>
-          <Link {...arrowFeedback} to="/contact#quote-request" className="atlas-nav__quote">Get a quote <ArrowUpRight size={15} /></Link>
+          <Link {...arrowFeedback} to={quoteLink()} className="atlas-nav__quote">Get a quote <ArrowUpRight size={15} /></Link>
           <button ref={triggerRef} type="button" className="atlas-nav__menu" onClick={() => setOpen(true)} aria-expanded={open} aria-haspopup="dialog" aria-controls="mobile-nav" aria-label="Open navigation"><Menu /></button>
         </div>
       </div>
@@ -197,7 +198,7 @@ export default function Navbar() {
           </a>
           <p>{site.hours.short} <span aria-hidden="true">/</span> English · Spanish · Arabic</p>
         </div>
-        <div className="mobile-nav__contact"><a href={site.contact.phoneHref}><Phone size={16} /> {site.contact.phone}</a><a href={site.contact.textHref}><MessageSquareText size={16} /> Text Ash {site.contact.text}</a><a href={site.contact.emailHref}><Mail size={16} /> {site.contact.email}</a><Link className="mobile-nav__quote" to="/contact#quote-request" onClick={() => closeForNavigation("/contact#quote-request")}>Get a quote <ArrowUpRight size={16} /></Link></div>
+        <div className="mobile-nav__contact"><a href={site.contact.phoneHref}><Phone size={16} /> {site.contact.phone}</a><a href={site.contact.textHref}><MessageSquareText size={16} /> Text Ash {site.contact.text}</a><a href={site.contact.emailHref}><Mail size={16} /> {site.contact.email}</a><Link className="mobile-nav__quote" to={quoteLink()} onClick={() => closeForNavigation(quoteLink())}>Get a quote <ArrowUpRight size={16} /></Link></div>
       </div>
       <nav
         className={`mobile-quick-actions ${quickActionsVisible && !open ? "is-visible" : ""}`}
@@ -206,7 +207,7 @@ export default function Navbar() {
         inert={!quickActionsVisible || open}
       >
         <a href={site.contact.phoneHref}><Phone aria-hidden="true" /><span><small>Speak with us</small>Call agency</span></a>
-        <Link className="mobile-quick-actions__quote" to="/contact#quote-request"><span><small>Start here</small>Get a quote</span><ArrowUpRight aria-hidden="true" /></Link>
+        <Link className="mobile-quick-actions__quote" to={quoteLink()}><span><small>Start here</small>Get a quote</span><ArrowUpRight aria-hidden="true" /></Link>
       </nav>
     </header>
   );

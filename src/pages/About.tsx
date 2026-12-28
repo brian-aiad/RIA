@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import { ArrowRight, ClipboardCheck, Languages, MapPin, Phone, PhoneCall, Scale, ShieldCheck } from "lucide-react";
 import { AtlasButton, AtlasEyebrow, AtlasImage, DossierHeader, QuoteBand, SectionFolio } from "../components/AtlasUI";
 import BreadcrumbSchema from "../components/seo/BreadcrumbSchema";
@@ -17,7 +18,7 @@ export default function About() {
     <main id="main-content" className="atlas-page about-file">
       <BreadcrumbSchema crumbs={[{ name: "Home", url: "https://www.raflainsurance.com/" }, { name: "About", url: "https://www.raflainsurance.com/about" }]} />
       <DossierHeader index="A1" eyebrow="About Rafla Insurance" title="A neighborhood office with a direct phone line." lede="Talk through available carrier programs in English, Spanish, or Arabic with people you can call again after the policy begins." image={images.about.conversation} imageAlt="An unoccupied consultation room with two chairs and a small round table">
-        <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton>
+        <AtlasButton tone="navy" to={quoteLink()}>Get a quote</AtlasButton>
         <a className="coverage-brief__call" href={site.contact.mapsHref} target="_blank" rel="noopener noreferrer"><MapPin size={15} /> Visit the office</a>
       </DossierHeader>
 

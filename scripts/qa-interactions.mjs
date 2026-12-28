@@ -2,6 +2,22 @@ import { chromium, webkit } from "playwright";
 
 const base = process.env.QA_BASE_URL ?? "http://127.0.0.1:4174";
 const governmentUrl = "https://raflainsurance.federalgovernment.info/";
+// Exercise the production handoff without visiting a live agency. Then test
+// the independent legacy contact deep link, which stays available to bookmarks.
+async function followQuote(page, selector, coverage = "") {
+  const link = page.locator(selector);
+  const query = coverage ? "?coverage=" + coverage : "";
+  const destination = "https://quotzal.com/rafla/quote" + query;
+  if ((await link.getAttribute("href"))?.startsWith("https://")) {
+    check(await link.getAttribute("href") === destination, "Unexpected agency or coverage");
+    await page.route("https://quotzal.com/**", route => route.fulfill({ body: "Local destination", contentType: "text/html" }), { times: 1 });
+    await link.click();
+    await page.waitForURL(destination);
+    await page.goto(base + "/contact" + query + "#quote-request", { waitUntil: "networkidle" });
+  } else {
+    await link.click();
+  }
+}
 const failures = [];
 let checks = 0;
 
@@ -68,7 +84,7 @@ check(await mobile.locator("#mobile-nav").getAttribute("aria-hidden") === "true"
 check(await focusReached(mobile, ".atlas-nav__menu"), "Backdrop close did not restore focus to the mobile-menu trigger");
 
 await mobile.locator(".atlas-nav__menu").click();
-await mobile.locator(".mobile-nav__quote").click();
+await followQuote(mobile, ".mobile-nav__quote");
 await mobile.waitForURL("**/contact#quote-request");
 check(await mobile.locator("#mobile-nav").getAttribute("aria-hidden") === "true", "Quote navigation left the mobile menu open");
 check(await focusReached(mobile, "#quote-request"), "Mobile menu quote link did not focus the form section");
@@ -90,7 +106,7 @@ check(quickActionMetrics.targets.every(({ width, height }) => width >= 44 && hei
 
 const quickQuoteBox = await mobile.locator(".mobile-quick-actions__quote").boundingBox();
 check(Boolean(quickQuoteBox), "Mobile quote action does not have a visible click target");
-await mobile.locator(".mobile-quick-actions__quote").click();
+await followQuote(mobile, ".mobile-quick-actions__quote");
 check(await focusReached(mobile, "#quote-request"), "Repeated same-page quote navigation did not focus the form");
 await mobile.waitForTimeout(250);
 check(await mobile.locator(".mobile-quick-actions").getAttribute("aria-hidden") === "true", "Mobile quick actions did not yield to the quote form");
@@ -113,7 +129,7 @@ await landscape.locator("#mobile-nav").evaluate((node) => node.scrollTo({ top: n
 check(await landscape.locator(".mobile-nav__quote").isVisible(), "Landscape menu cannot reach the quote action");
 await landscape.keyboard.press("Escape");
 check(await focusReached(landscape, ".atlas-nav__menu"), "Landscape-menu Escape did not restore focus");
-await landscape.locator(".ria-hero__actions .atlas-button").click();
+await followQuote(landscape, ".ria-hero__actions .atlas-button");
 check(await focusReached(landscape, "#quote-request"), "Landscape quote navigation did not focus form");
 const landscapeFormMetrics = await landscape.locator("#quote-request").evaluate(node => ({ width: node.getBoundingClientRect().width, viewport: innerWidth, overflow: document.documentElement.scrollWidth - innerWidth }));
 check(landscapeFormMetrics.overflow <= 1, `Landscape quote form overflows: ${JSON.stringify(landscapeFormMetrics)}`);
@@ -151,7 +167,7 @@ await reduced.keyboard.press("ArrowRight");
 const certificateTab = reduced.getByRole("tab", { name: /Certificate or bond/ });
 check(await certificateTab.getAttribute("aria-selected") === "true", "Broker service desk arrow-key navigation failed");
 
-await reduced.locator(".ria-hero__actions .atlas-button").click();
+await followQuote(reduced, ".ria-hero__actions .atlas-button");
 const reducedFormStyle = await reduced.locator("#quote-request").evaluate(node => ({ opacity: getComputedStyle(node).opacity, transform: getComputedStyle(node).transform }));
 check(reducedFormStyle.opacity === "1" && reducedFormStyle.transform === "none", "Reduced-motion quote form was not immediately readable");
 check(await focusReached(reduced, "#quote-request"), "Reduced-motion quote navigation lost focus");
@@ -232,7 +248,7 @@ const serviceIndexHrefs = await journey.locator(".services-ledger__index a").eva
 check(JSON.stringify(serviceIndexHrefs) === JSON.stringify(["#drive", "#property", "#work", "#weekend"]), `Services coverage index is incomplete: ${JSON.stringify(serviceIndexHrefs)}`);
 for (const [category, expected] of [["drive","auto"],["property","home"],["work","business"],["weekend","specialty"]]) {
   await journey.goto(`${base}/services`, { waitUntil: "networkidle" });
-  await journey.locator(`#${category} > .service-ledger__quote`).click();
+  await followQuote(journey, `#${category} > .service-ledger__quote`, expected);
   await journey.waitForURL(`**/contact?coverage=${expected}#quote-request`);
   await journey.locator("#quote-request").waitFor();
   if (await journey.locator(".quote-direct").count()) {

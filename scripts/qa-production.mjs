@@ -37,6 +37,14 @@ check(!vercelConfig.rewrites?.some(rule => rule.destination === "/index.html"), 
 for (const route of ["/", ...publicRoutes]) {
   const html = readFileSync(resolve(distDir, route === "/" ? "index.html" : `${route.slice(1)}.html`), "utf8");
   const canonical = `https://www.raflainsurance.com${route}`;
+  if (!process.env.QA_DIST_DIR || distDir === resolve("dist")) {
+    const targets = [...html.matchAll(/href="(https:\/\/quotzal\.com[^"]*)"/g)].map(match => match[1]);
+    check(targets.length >= 3 && targets.every(url => /^https:\/\/quotzal\.com\/rafla\/quote(?:\?coverage=(auto|home|business|specialty))?$/.test(url)), route + ": unexpected Rafla quote target");
+    check(!/href="\/contact[^"]*#quote-request"/.test(html), route + ": stale quote link");
+    if (route === "/services") for (const line of ["auto", "home", "business", "specialty"]) {
+      check(targets.includes("https://quotzal.com/rafla/quote?coverage=" + line), "Missing quote link for " + line);
+    }
+  }
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   const description = html.match(/<meta name="description" content="([^"]*)"/ )?.[1];
   check(Boolean(title) && !titles.has(title), `${route}: missing or duplicate title`);

@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import { arrowFeedback } from "../lib/interactions";
 import type { ImgHTMLAttributes, ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, MapPin, Phone } from "lucide-react";
@@ -143,7 +144,7 @@ export function QuoteBand({
           <p>{text}</p>
         </div>
         <div className="quote-band__actions">
-          <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton>
+          <AtlasButton tone="navy" to={quoteLink()}>Get a quote</AtlasButton>
           <a className="quote-band__phone" href={site.contact.phoneHref}><Phone size={15} /> {site.contact.phone}</a>
         </div>
       </div>

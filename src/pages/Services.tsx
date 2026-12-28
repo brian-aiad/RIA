@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import { ArrowRight, Check, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AtlasButton, AtlasEyebrow, AtlasImage, DossierHeader, QuoteBand, SectionFolio } from "../components/AtlasUI";
@@ -38,7 +39,7 @@ export default function Services() {
     <main id="main-content" className="atlas-page services-atlas">
       <BreadcrumbSchema crumbs={[{ name: "Home", url: "https://www.raflainsurance.com/" }, { name: "Services", url: "https://www.raflainsurance.com/services" }]} />
       <DossierHeader index="Services" eyebrow="Personal and business insurance" title="Insurance for what you own, drive, and operate." lede="Tell us about the vehicle, property, household, or business in front of you. We’ll organize the carrier questions and coverage details around the real situation." image="/images/editorial/services-hero.webp" imageAlt="A commercial loading courtyard with crates and a delivery van">
-        <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton>
+        <AtlasButton tone="navy" to={quoteLink()}>Get a quote</AtlasButton>
         <a className="coverage-brief__call" href={site.contact.phoneHref}><Phone size={15} /> {site.contact.phone}</a>
       </DossierHeader>
 
@@ -68,7 +69,7 @@ export default function Services() {
                     <AtlasImage src={groupPhotos[index]} alt={groupPhotoAlts[index]} width="1536" height="1024" loading="lazy" />
                   </div>
                   <ul>{group.lines.map((line) => <li key={line}><Check size={14} />{line}</li>)}</ul>
-                  <Link className="service-ledger__quote" to={`/contact?coverage=${groupQuoteTypes[group.id]}#quote-request`}>Get a quote <ArrowRight size={16} /></Link>
+                  <Link className="service-ledger__quote" to={quoteLink(groupQuoteTypes[group.id])}>Get a quote <ArrowRight size={16} /></Link>
                 </article>
               );
             })}

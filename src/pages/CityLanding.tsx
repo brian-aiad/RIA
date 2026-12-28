@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import { ArrowRight, Building2, Car, FileCheck2, Home, MapPin, Phone } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { AtlasButton, AtlasEyebrow, DossierHeader, QuoteBand, SectionFolio } from "../components/AtlasUI";
@@ -59,7 +60,7 @@ export default function CityLanding() {
       <LocalBusinessSchema areaServed={[`${city.name}, CA`, "Los Angeles, CA"]} />
       <BreadcrumbSchema crumbs={[{name:"Home",url:"https://www.raflainsurance.com/"},{name:"Service areas",url:"https://www.raflainsurance.com/locations"},{name:city.name,url:canonical}]} />
       <DossierHeader index={city.zips[0]} eyebrow={`Insurance near ${city.name}`} title={city.slug === "mar-vista" ? "Your neighborhood insurance agency in Mar Vista." : `Insurance guidance for ${city.name}, from nearby Mar Vista.`} lede={`${city.note} Serving ZIP codes ${city.zips.join(", ")}.`} image={visual.image} imageAlt={visual.alt}>
-        <AtlasButton tone="navy" to="/contact#quote-request">Get a quote</AtlasButton><a className="coverage-brief__call" href={site.contact.phoneHref}><Phone size={15}/>{site.contact.phone}</a>
+        <AtlasButton tone="navy" to={quoteLink()}>Get a quote</AtlasButton><a className="coverage-brief__call" href={site.contact.phoneHref}><Phone size={15}/>{site.contact.phone}</a>
       </DossierHeader>
 
 

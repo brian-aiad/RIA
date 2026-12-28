@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import { ArrowRight, Check, Phone, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AtlasButton, AtlasEyebrow, DossierHeader, FactRail, PaperNote, QuoteBand, SectionFolio } from "./AtlasUI";
@@ -55,7 +56,7 @@ export default function CoverageBriefPage({ config }: { config: CoverageBriefCon
       <LocalBusinessSchema areaServed={["Los Angeles, CA", "Mar Vista", "Los Angeles Westside"]} />
       <BreadcrumbSchema crumbs={[{ name: "Home", url: "https://www.raflainsurance.com/" }, { name: "Services", url: "https://www.raflainsurance.com/services" }, { name: config.eyebrow, url: config.canonical }]} />
       <DossierHeader index={config.index} eyebrow={config.eyebrow} title={config.title} lede={config.lede} image={config.image} imageAlt={config.imageAlt}>
-        <AtlasButton tone="navy" to={`/contact?coverage=${quoteType}#quote-request`}>Get a quote</AtlasButton>
+        <AtlasButton tone="navy" to={quoteLink(quoteType)}>Get a quote</AtlasButton>
         <a className="coverage-brief__call" href={site.contact.phoneHref}><Phone size={15} /> {site.contact.phone}</a>
       </DossierHeader>
 

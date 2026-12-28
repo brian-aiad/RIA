@@ -1,3 +1,4 @@
+import { quoteLink } from "../lib/quoteLink";
 import SelectionRule from "./SelectionRule";
 import { preparePhoto } from "../lib/interactions";
 import { useState, type KeyboardEvent } from "react";
@@ -167,7 +168,7 @@ export default function BrokerServiceDesk() {
                 {active.checklist.map((item) => <li key={item}><span aria-hidden="true" />{item}</li>)}
               </ul>
               {active.actionType === "quote"
-                ? <Link to="/contact#quote-request">{active.action}<ArrowRight size={16} /></Link>
+                ? <Link to={quoteLink()}>{active.action}<ArrowRight size={16} /></Link>
                 : <Link to="/contact">{active.action}<ArrowRight size={16} /></Link>}
             </article>
           </div>
